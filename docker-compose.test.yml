@@ -1,0 +1,9 @@
+version: '3'
+
+services:
+  node-app:
+    container_name: node-app-test
+    command: sh -c "wait-for-it.sh postgres:5432 -- npm run db:migrate && yarn test"
+    environment:
+      - NODE_ENV=test
+      - POSTGRES_DB=relax_spa_test

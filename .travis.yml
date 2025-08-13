@@ -1,0 +1,29 @@
+language: node_js
+node_js:
+  - '12'
+services:
+  - postgresql
+cache: yarn
+branches:
+  only:
+    - master
+env:
+  global:
+    - PORT=3000
+    - POSTGRES_HOST=localhost
+    - POSTGRES_PORT=5432
+    - POSTGRES_USER=postgres
+    - POSTGRES_PASSWORD=postgres
+    - POSTGRES_DB=relax_spa_test
+    - JWT_SECRET=thisisasamplesecret
+    - JWT_ACCESS_EXPIRATION_MINUTES=30
+    - JWT_REFRESH_EXPIRATION_DAYS=30
+    - JWT_RESET_PASSWORD_EXPIRATION_MINUTES=10
+    - JWT_VERIFY_EMAIL_EXPIRATION_MINUTES=10
+before_script:
+  - psql -c 'create database relax_spa_test;' -U postgres
+script:
+  - yarn lint
+  - npm run db:migrate
+  - yarn test
+after_success: yarn coverage:coveralls

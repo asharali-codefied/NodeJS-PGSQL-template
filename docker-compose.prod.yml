@@ -1,0 +1,8 @@
+version: '3'
+
+services:
+  node-app:
+    container_name: node-app-prod
+    command: sh -c "wait-for-it.sh postgres:5432 -- npm run db:migrate && yarn start"
+    environment:
+      - NODE_ENV=production
