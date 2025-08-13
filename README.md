@@ -29,8 +29,8 @@ If you would still prefer to do the installation manually, follow these steps:
 Clone the repo:
 
 ```bash
-git clone --depth 1 https://github.com/hagopj13/node-express-boilerplate.git
-cd node-express-boilerplate
+git clone --depth 1 https://github.com/asharali-codefied/NodeJS-PGSQL-template.git
+cd NodeJS-PGSQL-template
 npx rimraf ./.git
 ```
 
